@@ -1,0 +1,86 @@
+{
+    "name": "local-renderer",
+    "version": "1.0.0",
+    "description": "Local Remotion Renderer Server",
+    "main": "server.js",
+    "bin": "server.js",
+    "type": "commonjs",
+    "scripts": {
+      "start": "bun run server.js",
+      "dev": "bun run server.js",
+      "build": "bun run build:renderer",
+      "build:renderer": "bun run build:renderer:linux-x64 && bun run build:renderer:linux-arm64 && bun run build:renderer:mac-x64 && bun run build:renderer:mac-arm64 && bun run build:renderer:win-x64",
+      "build:renderer:linux-x64": "pkg . --target node18-linux-x64 --output ../projects/local-renderer-x64",
+      "build:renderer:linux-arm64": "pkg . --target node18-linux-arm64 --output ../projects/local-renderer-arm64",
+      "build:renderer:mac-x64": "pkg . --target node18-macos-x64 --output ../projects/local-renderer-macos-x64",
+      "build:renderer:mac-arm64": "pkg . --target node18-macos-arm64 --output ../projects/local-renderer-macos-arm64",
+      "build:renderer:win-x64": "pkg . --target node18-win-x64 --output ../projects/local-renderer-win-x64.exe"
+    },
+    "keywords": [
+      "remotion",
+      "renderer",
+      "server"
+    ],
+    "author": "",
+    "license": "ISC",
+    "dependencies": {
+      "@remotion/bundler": "4.0.354",
+      "@remotion/renderer": "4.0.354",
+      "@remotion/studio": "4.0.354",
+      "cors": "^2.8.5",
+      "dotenv": "^16.4.5",
+      "express": "^4.21.1",
+      "fs-extra": "^11.2.0",
+      "localtunnel": "^2.0.2",
+      "music-metadata": "7.14.0",
+      "ffmpeg-static": "^5.2.0",
+      "open": "^10.1.0"
+    },
+    "devDependencies": {
+      "pkg": "^5.8.1"
+    },
+    "pkg": {
+      "scripts": [
+        "server.js",
+        "renderVideo.js",
+        "esbuild-setup.js",
+        "routes/**/*.js"
+      ],
+      "assets": [
+        "projects/**/*",
+        "public/**/*",
+        "node_modules/@remotion/compositor-darwin-arm64/**/*",
+        "node_modules/@remotion/compositor-darwin-x64/**/*",
+        "node_modules/@remotion/compositor-linux-arm64-gnu/**/*",
+        "node_modules/@remotion/compositor-linux-arm64-musl/**/*",
+        "node_modules/@remotion/compositor-linux-x64-gnu/**/*",
+        "node_modules/@remotion/compositor-linux-x64-musl/**/*",
+        "node_modules/@remotion/compositor-win32-x64-msvc/**/*",
+        "node_modules/@remotion/cli/**/*",
+        "node_modules/@remotion/bundler/**/*",
+        "node_modules/@remotion/renderer/**/*",
+        "node_modules/@remotion/studio/**/*",
+        "node_modules/@remotion/web-renderer/**/*",
+        "node_modules/@remotion/webcodecs/**/*",
+        "node_modules/remotion/**/*",
+        "node_modules/@remotion/**/*",
+        "node_modules/remotion/**/*",
+        "node_modules/esbuild/**/*",
+        "node_modules/@esbuild/**/*",
+        "node_modules/cors/**/*",
+        "node_modules/dotenv/**/*",
+        "node_modules/express/**/*",
+        "node_modules/fs-extra/**/*",
+        "node_modules/localtunnel/**/*",
+        "node_modules/music-metadata/**/*",
+        "node_modules/open/**/*",
+        "node_modules/@google/generative-ai/**/*",
+        "node_modules/ffmpeg-static/**/*"
+      ]
+    },
+    "engines": {
+      "node": ">=18.0.0"
+    }
+  }
+  
+  
